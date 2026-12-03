@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>瑞吉外卖 - 管理端登录</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { height: 100%; }
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            background: #f0f2f5;
+        }
+        .login-container {
+            display: flex;
+            height: 100vh;
+        }
+        /* 左侧品牌区 */
+        .brand-side {
+            flex: 1;
+            background: linear-gradient(135deg, #ff6034 0%, #ff7a45 50%, #ff9a6c 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+        .brand-side::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            top: -80px;
+            right: -80px;
+        }
+        .brand-side::after {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.06);
+            bottom: -60px;
+            left: -60px;
+        }
+        .brand-logo {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+        .brand-title {
+            font-size: 42px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            margin-bottom: 16px;
+        }
+        .brand-subtitle {
+            font-size: 18px;
+            opacity: 0.85;
+            letter-spacing: 2px;
+        }
+        /* 右侧表单区 */
+        .form-side {
+            width: 480px;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .form-box {
+            width: 360px;
+        }
+        .form-box h2 {
+            color: #333;
+            font-size: 26px;
+            text-align: center;
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+        .form-group {
+            margin-bottom: 28px;
+            position: relative;
+        }
+        .form-group label {
+            display: block;
+            color: #666;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        .input-wrap {
+            position: relative;
+        }
+        .input-wrap .icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #bbb;
+            font-size: 18px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px 12px 42px;
+            border: 1px solid #dcdfe6;
+            border-radius: 6px;
+            font-size: 15px;
+            color: #333;
+            transition: border-color 0.3s;
+            background: #fff;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #ff6034;
+        }
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #ff6034 0%, #ff7a45 100%);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            letter-spacing: 8px;
+            transition: opacity 0.3s;
+            margin-top: 10px;
+        }
+        .btn-login:hover { opacity: 0.92; }
+        .btn-login:disabled { opacity: 0.6; cursor: not-allowed; }
+        .error-msg {
+            color: #f56c6c;
+            text-align: center;
+            margin-top: 16px;
+            font-size: 14px;
+            min-height: 20px;
+        }
+        .form-footer {
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+            margin-top: 30px;
+        }
+        @media (max-width: 768px) {
+            .brand-side { display: none; }
+            .form-side { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <!-- 左侧品牌区 -->
+        <div class="brand-side">
+            <div class="brand-logo">🍔</div>
+            <div class="brand-title">瑞吉外卖</div>
+            <div class="brand-subtitle">REGGIE TAKE OUT</div>
+        </div>
+        <!-- 右侧登录表单 -->
+        <div class="form-side">
+            <div class="form-box">
+                <h2>管理端登录</h2>
+                <div class="form-group">
+                    <label>用户名</label>
+                    <div class="input-wrap">
+                        <span class="icon">👤</span>
+                        <input type="text" id="username" placeholder="请输入用户名" value="admin">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>密码</label>
+                    <div class="input-wrap">
+                        <span class="icon">🔒</span>
+                        <input type="password" id="password" placeholder="请输入密码" value="123456">
+                    </div>
+                </div>
+                <button class="btn-login" id="loginBtn" onclick="handleLogin()">登 录</button>
+                <div class="error-msg" id="errorMsg"></div>
+                <div class="form-footer">
+                    默认账号：admin / 123456<br>
+                    没有账号？<a href="/front/register.html" style="color:#ff6034;text-decoration:none;">立即注册</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function handleLogin() {
+            var username = document.getElementById('username').value.trim();
+            var password = document.getElementById('password').value.trim();
+            var errorMsg = document.getElementById('errorMsg');
+            var loginBtn = document.getElementById('loginBtn');
+
+            errorMsg.textContent = '';
+
+            if (!username || !password) {
+                errorMsg.textContent = '用户名和密码不能为空';
+                return;
+            }
+
+            loginBtn.disabled = true;
+            loginBtn.textContent = '登录中...';
+
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', '/employee/login', true);
+            xhr.setRequestHeader('Content-Type', 'application/json');
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState === 4) {
+                    loginBtn.disabled = false;
+                    loginBtn.textContent = '登 录';
+                    if (xhr.status === 200) {
+                        var res = JSON.parse(xhr.responseText);
+                        if (res.code === 1) {
+                            localStorage.setItem('userInfo', JSON.stringify(res.data));
+                            window.location.href = '/backend/index.html';
+                        } else {
+                            errorMsg.textContent = res.msg || '登录失败';
+                        }
+                    } else {
+                        errorMsg.textContent = '网络错误，请稍后重试';
+                    }
+                }
+            };
+            xhr.send(JSON.stringify({ username: username, password: password }));
+        }
+
+        document.getElementById('password').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') handleLogin();
+        });
+    </script>
+</body>
+</html>
