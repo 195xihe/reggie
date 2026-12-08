@@ -6,12 +6,18 @@ import java.util.Map;
 
 /**
  * 通用返回结果类
+ *
+ * 定义一个状态码：
+ * code = 200 登录成功
+ * code = 404 登录失败
+ * code = 500 服务器错误 / 未登录
+ *
  * @param <T>
  */
 @Data
 public class R<T> {
 
-    private Integer code; //编码：1成功，0和其它数字为失败
+    private Integer code; //编码：200成功，404失败，500服务器错误/未登录
 
     private String msg; //错误信息
 
