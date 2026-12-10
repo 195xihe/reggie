@@ -58,7 +58,6 @@ public class EmployeeController {
         queryWrapper.eq(Employee::getUsername, username);
         Employee emp = employeeService.getOne(queryWrapper);
 
-        //3.如果没有查询到员工信息或者密码不正确，则返回登录失败结果
         if (emp == null || !emp.getPassword().equals(password)) {
             // 记录失败次数
             record = failMap.computeIfAbsent(username, k -> new FailRecord());
@@ -90,5 +89,11 @@ public class EmployeeController {
         //清理Session中当前员工的id
         request.getSession().removeAttribute("employee");
         return R.success("退出成功");
+    }
+
+    //根据id获取员工信息（@PathVariable 路径参数）
+    @GetMapping("/{id}")
+    public R<Employee> getById(@PathVariable Long id) {
+        return R.success(employeeService.getById(id));
     }
 }
