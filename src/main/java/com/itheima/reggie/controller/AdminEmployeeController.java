@@ -8,6 +8,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -42,5 +44,16 @@ public class AdminEmployeeController {
 
         List<Employee> list = employeeService.list(queryWrapper);
         return R.success(list);
+    }
+
+    /**
+     * 批量停用员工
+     * PUT /admin/employees/disable，请求体是 id 数组
+     * 例如：PUT /admin/employees/disable  Body: [1, 2]
+     */
+    @PutMapping("/employees/disable")
+    public R<String> disable(@RequestBody List<Long> ids) {
+        employeeService.disableByIds(ids);
+        return R.success("批量停用成功");
     }
 }
